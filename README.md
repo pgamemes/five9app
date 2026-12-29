@@ -73,7 +73,7 @@ npm run dev
 
 ## Deploy to Vercel
 
-1. Import `mrinfinitum/five9-app` in Vercel (framework preset: Next.js).
+1. Import `pgamemes/five9-app` in Vercel (framework preset: Next.js).
 2. Add the environment variables above.
 3. Deploy, then put the production URL into Supabase's Site URL / Redirect URLs (step 1.4).
 

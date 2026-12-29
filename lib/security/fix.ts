@@ -11,9 +11,9 @@ export type FindingRow = {
   fixable: boolean;
 };
 
-/** Repo the fix PRs go to, e.g. "mrinfinitum/five9-app". */
+/** Repo the fix PRs go to, e.g. "pgamemes/five9-app". */
 export function fixRepo() {
-  return process.env.SECURITY_FIX_REPO || "mrinfinitum/five9-app";
+  return process.env.SECURITY_FIX_REPO || "pgamemes/five9-app";
 }
 
 /** True when the app can open GitHub issues that start a Claude fix. */
