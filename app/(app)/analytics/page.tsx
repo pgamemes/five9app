@@ -13,7 +13,7 @@ export default function AnalyticsPage() {
         <p className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.25em] text-brand">
           <ChartNoAxesCombined className="h-3.5 w-3.5" /> Ticket Analytics
         </p>
-        <h1 className="mt-1 text-3xl font-black tracking-tight text-white">All boards</h1>
+        <h1 className="mt-1 text-3xl font-black tracking-tight text-white">All Boards</h1>
         <p className="mt-2 max-w-2xl text-sm text-muted">
           Output, turnaround, and workload across every board. Filter by board, request type, person, or period.
         </p>

@@ -18,7 +18,7 @@ export function PipelinePreview({ summary }: { summary: PipelineSummary }) {
         </div>
       ))}
       <div className="flex flex-col-reverse">
-        <dt className={`whitespace-nowrap text-[0.7rem] ${pastDue ? "font-semibold text-brand" : "text-muted"}`}>Past due</dt>
+        <dt className={`whitespace-nowrap text-[0.7rem] ${pastDue ? "font-semibold text-brand" : "text-muted"}`}>Past Due</dt>
         <dd className={`text-xl font-black tabular-nums ${pastDue ? "text-brand" : "text-neutral-500"}`}>{pastDue ?? "–"}</dd>
       </div>
     </dl>

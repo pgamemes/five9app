@@ -14,7 +14,7 @@ export default function AdminPage() {
     <main className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6">
       <header className="mb-6">
         <p className="text-xs font-bold uppercase tracking-[0.25em] text-brand">Admin</p>
-        <h1 className="mt-1 text-3xl font-black tracking-tight text-white">Users &amp; boards</h1>
+        <h1 className="mt-1 text-3xl font-black tracking-tight text-white">Users &amp; Boards</h1>
         <p className="mt-2 max-w-2xl text-sm text-muted">
           Invite people by email, create boards, and choose who can see each one. Admins see every board. Only invited people can
           sign in.

@@ -138,19 +138,19 @@ export function BoardAnalytics({ data, boardSlug }: { data: AnalyticsData; board
       <section aria-label="Pipeline summary" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <Tile label="Completed" note="requests" value={String(total)} />
         <Tile label="Contributors" note="people who closed work" value={String(view.agents.filter((a) => a.id !== "unattributed").length)} />
-        <Tile label="Average turnaround" note="excludes On Hold time" value={formatDays(view.averageDays)} />
-        <Tile label="On time" note={view.onTimeRate === null ? "no due dates measured" : "adjusted for On Hold"} value={view.onTimeRate === null ? "—" : `${view.onTimeRate}%`} />
+        <Tile label="Average Turnaround" note="excludes On Hold time" value={formatDays(view.averageDays)} />
+        <Tile label="On Time" note={view.onTimeRate === null ? "no due dates measured" : "adjusted for On Hold"} value={view.onTimeRate === null ? "—" : `${view.onTimeRate}%`} />
       </section>
       <p className="text-xs text-muted">
         On Hold pauses the turnaround and on-time clocks. Completed work still counts toward each person&apos;s total.
       </p>
 
-      <Panel eyebrow="Completion velocity" title="Requests completed over time" aside={String(total)}>
+      <Panel eyebrow="Completion Velocity" title="Requests Completed Over Time" aside={String(total)}>
         {total ? <TrendChart buckets={view.trend} /> : <Empty>The trend appears after the first completion.</Empty>}
       </Panel>
 
       <div className="grid gap-6 lg:grid-cols-2">
-        <Panel eyebrow="Team output" title="Completed by person">
+        <Panel eyebrow="Team Output" title="Completed By Person">
           {view.agents.length ? (
             <RankedBars
               rows={view.agents.map((a) => ({ key: a.id, label: a.name, value: a.count, note: `${formatDays(average(a.days))} avg.` }))}
@@ -160,7 +160,7 @@ export function BoardAnalytics({ data, boardSlug }: { data: AnalyticsData; board
             <Empty>No completions in this period.</Empty>
           )}
         </Panel>
-        <Panel eyebrow="Work mix" title="Completed by request type">
+        <Panel eyebrow="Work Mix" title="Completed By Request Type">
           {view.types.length ? (
             <RankedBars rows={view.types.map((t) => ({ key: t.name, label: t.name, value: t.count }))} unit="completed" />
           ) : (
@@ -169,7 +169,7 @@ export function BoardAnalytics({ data, boardSlug }: { data: AnalyticsData; board
         </Panel>
       </div>
 
-      <Panel eyebrow="Audit trail" title="Recent completions" aside={`${Math.min(12, total)} of ${total}`}>
+      <Panel eyebrow="Audit Trail" title="Recent Completions" aside={`${Math.min(12, total)} of ${total}`}>
         {total ? (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[640px] text-left text-sm">

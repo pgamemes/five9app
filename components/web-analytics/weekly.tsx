@@ -21,7 +21,7 @@ export function WeeklyScorecards({ cards, averageLabel }: { cards: Scorecard[]; 
           <strong className="mt-1 block text-2xl font-black tabular-nums text-white sm:text-3xl">{formatMetric(c.current, c.format, true)}</strong>
           <dl className="mt-1 space-y-0.5 text-xs">
             <div className="flex items-center justify-between gap-2">
-              <dt className="truncate text-muted">Last week {formatMetric(c.previous, c.format, true)}</dt>
+              <dt className="truncate text-muted">Last Week {formatMetric(c.previous, c.format, true)}</dt>
               <dd>
                 <Delta current={c.current} previous={c.previous} />
               </dd>
@@ -51,7 +51,7 @@ const TONES = {
 export function InsightList({ insights }: { insights: Insight[] }) {
   return (
     <section className="card p-5">
-      <h3 className="mb-3 text-base font-bold text-white">What stood out</h3>
+      <h3 className="mb-3 text-base font-bold text-white">What Stood Out</h3>
       {insights.length ? (
         <ul className="space-y-3">
           {insights.map((insight, i) => {
@@ -94,7 +94,7 @@ export function WeeklyTrend({ weeks, average, averageLabel }: { weeks: WeekTotal
   return (
     <section className="card p-5">
       <header className="mb-2 flex flex-wrap items-center gap-x-4 gap-y-1">
-        <h3 className="min-w-0 flex-1 text-base font-bold text-white">Sessions per week</h3>
+        <h3 className="min-w-0 flex-1 text-base font-bold text-white">Sessions Per Week</h3>
         <span className="inline-flex items-center gap-1.5 text-xs text-muted">
           <span className="h-3 w-2 rounded-t-sm" style={{ background: CURRENT }} /> This week
         </span>
@@ -173,7 +173,7 @@ export function ChannelTable({ channels, averageLabel }: { channels: WeeklyChann
   const num = (v: number, format: MetricFormat = "number") => formatMetric(v, format, true);
   return (
     <section className="card min-w-0 p-5">
-      <h3 className="mb-3 text-base font-bold text-white">Traffic by channel</h3>
+      <h3 className="mb-3 text-base font-bold text-white">Traffic By Channel</h3>
       {shown.length ? (
         <div className="-mx-5 overflow-x-auto px-5">
           <table className="w-full min-w-[34rem] text-sm">

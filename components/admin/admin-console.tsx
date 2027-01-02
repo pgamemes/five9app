@@ -79,8 +79,8 @@ export function AdminConsole({ users, boards, missingPresets }: { users: AdminUs
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <Summary label="Active users" value={activeMembers} />
-        <Summary label="Pending invites" value={invited} />
+        <Summary label="Active Users" value={activeMembers} />
+        <Summary label="Pending Invites" value={invited} />
         <Summary label="Admins" value={admins} />
         <Summary label="Boards" value={boards.length} />
       </div>
@@ -153,7 +153,7 @@ function UsersTab({
       {missingPresets.length ? (
         <section className="card border-brand/40 p-4">
           <h2 className="flex items-center gap-2 text-sm font-bold text-white">
-            <ShieldCheck className="h-4 w-4 text-brand" /> Preset admins without an account
+            <ShieldCheck className="h-4 w-4 text-brand" /> Preset Admins Without An Account
           </h2>
           <p className="mt-1 text-xs text-muted">These emails are listed in ADMIN_EMAILS but haven&apos;t been invited yet.</p>
           <ul className="mt-3 flex flex-wrap gap-2">
@@ -282,7 +282,7 @@ function UsersTab({
       </section>
 
       {accessFor ? (
-        <Dialog onClose={() => setAccessFor(null)} size="sm" title={`Boards for ${accessFor.name ?? accessFor.email}`}>
+        <Dialog onClose={() => setAccessFor(null)} size="sm" title={`Boards For ${accessFor.name ?? accessFor.email}`}>
           <div className="space-y-2 p-5">
             <p className="text-xs text-muted">Members have full control of their boards.</p>
             {boards.length ? (
@@ -316,7 +316,7 @@ function UsersTab({
             setConfirmDelete(null);
             run(() => deleteUserAction(target.id));
           }}
-          title="Remove this user?"
+          title="Remove This User?"
         />
       ) : null}
     </div>
@@ -373,7 +373,7 @@ function InviteForm({
   return (
     <section className="card p-4">
       <h2 className="flex items-center gap-2 text-sm font-bold text-white">
-        <MailPlus className="h-4 w-4 text-brand" /> Invite someone
+        <MailPlus className="h-4 w-4 text-brand" /> Invite Someone
       </h2>
       <form
         className="mt-3 space-y-3"
@@ -443,7 +443,7 @@ function BoardsTab({ boards, users, pending, run }: { boards: AdminBoardRow[]; u
     <div className="space-y-6">
       <section className="card p-4">
         <h2 className="flex items-center gap-2 text-sm font-bold text-white">
-          <Plus className="h-4 w-4 text-brand" /> New board
+          <Plus className="h-4 w-4 text-brand" /> New Board
         </h2>
         <form
           className="mt-3 grid gap-2 sm:grid-cols-[1fr_2fr_auto]"
@@ -527,7 +527,7 @@ function BoardsTab({ boards, users, pending, run }: { boards: AdminBoardRow[]; u
       </section>
 
       {membersFor ? (
-        <Dialog onClose={() => setMembersFor(null)} size="sm" title={`Members of ${membersFor.name}`}>
+        <Dialog onClose={() => setMembersFor(null)} size="sm" title={`Members Of ${membersFor.name}`}>
           <div className="space-y-2 p-5">
             <p className="text-xs text-muted">Members have full control of this board. Admins always have access.</p>
             {members.length ? (
@@ -574,7 +574,7 @@ function BoardsTab({ boards, users, pending, run }: { boards: AdminBoardRow[]; u
             setDeleting(null);
             run(() => deleteBoardAction(target.id));
           }}
-          title="Delete this board?"
+          title="Delete This Board?"
         />
       ) : null}
     </div>

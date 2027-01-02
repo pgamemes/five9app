@@ -39,7 +39,7 @@ async function SurveyResult({
       <>
         <div aria-hidden="true" className="text-6xl">{face?.emoji}</div>
         <h1 className="mt-3 text-xl font-bold text-white">
-          {result.status === "recorded" ? "Thanks for your feedback!" : "We already have your answer."}
+          {result.status === "recorded" ? "Thanks For Your Feedback!" : "We Already Have Your Answer."}
         </h1>
         <p className="mt-2 text-sm text-muted">
           You rated this request <strong className="text-white">{face?.label.toLowerCase()}</strong>. Your response is anonymous.
@@ -56,7 +56,7 @@ async function SurveyResult({
         : "This survey link isn't valid.";
   return (
     <>
-      <h1 className="text-xl font-bold text-white">We couldn&apos;t record that</h1>
+      <h1 className="text-xl font-bold text-white">We Couldn&apos;t Record That</h1>
       <p className="mt-2 text-sm text-muted">{message}</p>
     </>
   );

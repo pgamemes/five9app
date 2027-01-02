@@ -1138,7 +1138,7 @@ export function RequestBoard({ board, requests, team, people, requesterOptions, 
       ) : null}
 
       {creating ? (
-        <Dialog onClose={() => setCreating(false)} title="New request">
+        <Dialog onClose={() => setCreating(false)} title="New Request">
           <div className="p-5">
             <RequestForm
               assigneeOptions={team}
@@ -1181,7 +1181,7 @@ export function RequestBoard({ board, requests, team, people, requesterOptions, 
             if (selectedId === target.id) setSelectedId(null);
             mutate((list) => list.filter((r) => r.id !== target.id), () => deleteRequestAction(target.id));
           }}
-          title="Delete this request?"
+          title="Delete This Request?"
         />
       ) : null}
 
