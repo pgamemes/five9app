@@ -38,6 +38,7 @@ import type { Board, CurrentUserInfo, Person, ReadMarks, RequestItem, RequestTyp
 import { ConfirmDialog, Dialog } from "@/components/ui/dialog";
 import { Popover, PopoverOption, anchorFrom, type Anchor } from "@/components/ui/popover";
 import { PersonCard } from "./person-card";
+import { PipelineDashboard } from "./pipeline-dashboard";
 import { RequestDrawer } from "./drawer";
 import { RequestForm } from "./request-form";
 import {
@@ -578,6 +579,7 @@ export function RequestBoard({ board, requests, team, people, requesterOptions, 
 
   return (
     <div>
+      <PipelineDashboard currentUser={currentUser} requests={optimistic} />
       {/* Toolbar */}
       <div className="-mx-4 mb-5 flex flex-wrap items-center gap-2 border-b border-line bg-ink/95 px-4 py-3 backdrop-blur sm:sticky sm:top-16 sm:z-20 sm:-mx-6 sm:px-6">
         <div aria-label="Board view" className="flex w-full rounded-md border border-line bg-panel p-0.5 sm:w-auto" role="group">

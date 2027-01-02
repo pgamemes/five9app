@@ -7,6 +7,7 @@ import { BoardName } from "@/components/board-name";
 import { RequestBoard } from "@/components/requests/board";
 import { SetupNotice } from "@/components/setup-notice";
 import { requireUser } from "@/lib/auth";
+import { hasBoardLogo } from "@/lib/requests/logos";
 import {
   MissingSchemaError,
   getBoardContext,
@@ -55,9 +56,12 @@ async function BoardLoader({ params }: { params: Promise<{ slug: string }> }) {
       <header className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-end sm:gap-4">
         <BoardLogo board={board} size="lg" />
         <div className="min-w-0 flex-1">
-          <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.25em] text-brand">
-            <KanbanSquare className="h-3.5 w-3.5" /> <BoardName boardId={board.id} canEdit={user.isAdmin} name={board.name} />
-          </div>
+          {/* The logo already names the board; admins can still rename it from Admin. */}
+          {hasBoardLogo(board) ? null : (
+            <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.25em] text-brand">
+              <KanbanSquare className="h-3.5 w-3.5" /> <BoardName boardId={board.id} canEdit={user.isAdmin} name={board.name} />
+            </div>
+          )}
           <h1 className="mt-1 text-3xl font-black tracking-tight text-white">Request pipeline</h1>
           <p className="mt-1 max-w-2xl text-sm text-muted">
             Every request on this board. Drag cards between columns to update status — everyone on the board sees the change
