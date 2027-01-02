@@ -16,7 +16,7 @@ export default function BoardsPage() {
   return (
     <main className="mx-auto w-full max-w-5xl px-4 py-8 sm:px-6">
       <header className="mb-6">
-        <p className="text-xs font-bold uppercase tracking-[0.25em] text-brand">Request pipeline</p>
+        <p className="text-xs font-bold uppercase tracking-[0.25em] text-brand">Request Pipeline</p>
         <h1 className="mt-1 text-3xl font-black tracking-tight text-white">Your boards</h1>
         <p className="mt-2 max-w-2xl text-sm text-muted">Pick a board to submit a request or work the queue.</p>
       </header>

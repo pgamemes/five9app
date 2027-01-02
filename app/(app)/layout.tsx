@@ -39,14 +39,14 @@ async function NavAndUser() {
           <Link className="whitespace-nowrap rounded-md px-1.5 py-1.5 text-[0.8rem] text-neutral-300 hover:bg-panel hover:text-white min-[390px]:px-2 min-[390px]:text-sm sm:px-3" href={webAccess ? "/web" : "/web/settings"}>
             {/* Short labels on phones, where the bar is tight. */}
             <span className="sm:hidden">Web</span>
-            <span className="hidden sm:inline">Web analytics</span>
+            <span className="hidden sm:inline">Web Analytics</span>
           </Link>
         ) : null}
         {user.isAdmin ? (
           <>
             <Link className="whitespace-nowrap rounded-md px-1.5 py-1.5 text-[0.8rem] text-neutral-300 hover:bg-panel hover:text-white min-[390px]:px-2 min-[390px]:text-sm sm:px-3" href="/analytics">
               <span className="sm:hidden">Tickets</span>
-              <span className="hidden sm:inline">Ticket analytics</span>
+              <span className="hidden sm:inline">Ticket Analytics</span>
             </Link>
             <Link className="whitespace-nowrap rounded-md px-1.5 py-1.5 text-[0.8rem] text-neutral-300 hover:bg-panel hover:text-white min-[390px]:px-2 min-[390px]:text-sm sm:px-3" href="/admin">
               Admin

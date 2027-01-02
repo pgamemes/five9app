@@ -9,7 +9,7 @@ import { getBoardAnalytics } from "@/lib/requests/analytics";
 import { getBoardContext } from "@/lib/requests/data";
 import { getSatisfactionPulse } from "@/lib/requests/survey";
 
-export const metadata = { title: "Ticket analytics" };
+export const metadata = { title: "Ticket Analytics" };
 
 export default function AnalyticsPage({ params }: PageProps<"/b/[slug]/analytics">) {
   return (
@@ -47,7 +47,7 @@ async function AnalyticsLoader({ params }: { params: Promise<{ slug: string }> }
           <p className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.25em] text-brand">
             <ChartNoAxesCombined className="h-3.5 w-3.5" /> Request intelligence
           </p>
-          <h1 className="mt-1 text-3xl font-black tracking-tight text-white">Pipeline analytics</h1>
+          <h1 className="mt-1 text-3xl font-black tracking-tight text-white">Pipeline Analytics</h1>
           <p className="mt-1 max-w-2xl text-sm text-muted">
             Completed volume, team output, turnaround time, delivery trends, and the mix of requests on {board.name}.
           </p>

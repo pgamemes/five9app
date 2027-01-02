@@ -9,17 +9,17 @@ import { listGa4Properties, listSearchSites, type Ga4Property, type SearchSite }
 import { listMetaAdAccounts, metaConfigured, type MetaAdAccount } from "@/lib/meta/ads";
 import { createAdminClient } from "@/lib/supabase/admin";
 
-export const metadata = { title: "Web analytics settings" };
+export const metadata = { title: "Web Analytics Settings" };
 
 export default function WebSettingsPage() {
   return (
     <main className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6">
       <Link className="mb-4 inline-flex items-center gap-1 text-sm text-muted hover:text-white" href="/web">
-        <ArrowLeft className="h-4 w-4" /> Web analytics
+        <ArrowLeft className="h-4 w-4" /> Web Analytics
       </Link>
       <header className="mb-6">
         <p className="text-xs font-bold uppercase tracking-[0.25em] text-brand">Admin</p>
-        <h1 className="mt-1 text-3xl font-black tracking-tight text-white">Web analytics settings</h1>
+        <h1 className="mt-1 text-3xl font-black tracking-tight text-white">Web Analytics Settings</h1>
         <p className="mt-2 max-w-2xl text-sm text-muted">
           Connect each client board to its Google Analytics 4 property, Search Console site and Meta ad account, and choose who can see the dashboard.
         </p>

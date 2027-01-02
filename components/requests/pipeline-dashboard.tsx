@@ -16,7 +16,7 @@ export function PipelineDashboard({ projects, isAdmin }: { projects: RequestItem
   return (
     <section aria-labelledby="pipeline-title" className="mb-5">
       <div className="mb-2 flex flex-wrap items-baseline justify-between gap-x-3">
-        <h2 className="text-lg font-bold text-white" id="pipeline-title">Project pipeline</h2>
+        <h2 className="text-lg font-bold text-white" id="pipeline-title">Project Pipeline</h2>
         <p className="text-xs text-muted">{isAdmin ? "All projects on this board" : "Projects you requested or are assigned to"}</p>
       </div>
       <dl className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
