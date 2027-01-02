@@ -55,9 +55,15 @@ async function BoardLoader({ params }: { params: Promise<{ slug: string }> }) {
   return (
     <>
       <header className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-end sm:gap-4">
-        <BoardLogo board={board} size="lg" />
+        {hasBoardLogo(board) ? (
+          <div className="flex shrink-0 flex-col items-start gap-2">
+            <BoardLogo board={board} size="lg" />
+            <div className="text-xs font-bold uppercase tracking-[0.25em] text-white">
+              <BoardName boardId={board.id} canEdit={user.isAdmin} name={board.name} />
+            </div>
+          </div>
+        ) : null}
         <div className="min-w-0 flex-1">
-          {/* The logo already names the board; admins can still rename it from Admin. */}
           {hasBoardLogo(board) ? null : (
             <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.25em] text-brand">
               <KanbanSquare className="h-3.5 w-3.5" /> <BoardName boardId={board.id} canEdit={user.isAdmin} name={board.name} />

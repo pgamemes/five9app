@@ -61,8 +61,14 @@ async function BoardList() {
     <div className="grid gap-4 sm:grid-cols-2">
       {boards.map((board) => (
         <Link className="card group flex flex-col p-5 transition hover:border-brand/70" href={`/b/${board.slug}`} key={board.id}>
-          {/* A logo stands in for the name; its alt text still says it. */}
-          <h2 className="text-xl font-bold text-white">{hasBoardLogo(board) ? <BoardLogo board={board} size="md" /> : board.name}</h2>
+          {hasBoardLogo(board) ? (
+            <>
+              <BoardLogo board={board} size="md" />
+              <h2 className="mt-3 text-xs font-bold uppercase tracking-[0.25em] text-white">{board.name}</h2>
+            </>
+          ) : (
+            <h2 className="text-xl font-bold text-white">{board.name}</h2>
+          )}
           {board.description ? <p className="mt-2 line-clamp-2 text-sm text-muted">{board.description}</p> : null}
           <PipelinePreview summary={summaries.get(board.id) ?? summarizePipeline([])} />
           <span className="mt-auto inline-flex items-center gap-1 pt-4 text-sm font-semibold text-brand">
