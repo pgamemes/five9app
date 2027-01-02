@@ -121,9 +121,11 @@ export function RequestBoard({ board, requests, team, people, requesterOptions, 
   const today = useToday();
 
   const types = useMemo(() => {
-    const keys = new Set(requestTypes.map((t) => t.key));
-    return [...requestTypes, ...extraTypes.filter((t) => !keys.has(t.key))];
+    // A type just added here wins over the loaded copy: adding a retired type brings it back.
+    const added = new Set(extraTypes.map((t) => t.key));
+    return [...requestTypes.filter((t) => !added.has(t.key)), ...extraTypes];
   }, [requestTypes, extraTypes]);
+  const typeOptions = useMemo(() => types.filter((t) => !t.retired), [types]);
   const typeName = useCallback((key: string | null) => types.find((t) => t.key === key)?.name ?? null, [types]);
   const peopleById = useMemo(() => new Map(people.map((p) => [p.id, p])), [people]);
   const personName = useCallback((id: string | null) => (id ? peopleById.get(id)?.name ?? "Former member" : "Unknown"), [peopleById]);
@@ -654,7 +656,7 @@ export function RequestBoard({ board, requests, team, people, requesterOptions, 
         </select>
         <select aria-label="Filter by type" className="field sm:w-auto sm:max-w-[10rem]" onChange={(e) => setTypeFilter(e.target.value)} value={typeFilter}>
           <option value="all">Type: all</option>
-          {types.map((t) => (
+          {types.filter((t) => !t.retired || t.key === typeFilter || source.some((r) => r.requestType === t.key)).map((t) => (
             <option key={t.key} value={t.key}>{t.name}</option>
           ))}
         </select>
@@ -1005,7 +1007,7 @@ export function RequestBoard({ board, requests, team, people, requesterOptions, 
                 setFieldMenu(null);
               }}
               selected={fieldRequest.requestType}
-              types={types}
+              types={typeOptions}
             />
           ) : (
             (fieldMenu.kind === "status" ? REQUEST_STATUSES : REQUEST_PRIORITIES).map((option) => {
@@ -1149,7 +1151,7 @@ export function RequestBoard({ board, requests, team, people, requesterOptions, 
                 else if (created.failedUploads.length) setToast(`Some files didn't upload (${created.failedUploads.join(", ")}). Re-attach them from the request.`);
                 else setNotice(`Request ${created.code} created.`);
               }}
-              requestTypes={types}
+              requestTypes={typeOptions}
               requesterOptions={requesterOptions}
             />
           </div>

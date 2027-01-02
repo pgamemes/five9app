@@ -23,7 +23,8 @@ export type Board = {
   logoLightTint: string | null;
 };
 
-export type RequestType = { key: string; name: string };
+/** `retired` types are off the menus but still name the requests filed under them. */
+export type RequestType = { key: string; name: string; retired?: boolean };
 
 export type RequestComment = {
   id: string;

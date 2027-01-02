@@ -63,7 +63,7 @@ async function BoardLoader({ params }: { params: Promise<{ slug: string }> }) {
               <KanbanSquare className="h-3.5 w-3.5" /> <BoardName boardId={board.id} canEdit={user.isAdmin} name={board.name} />
             </div>
           )}
-          <h1 className="mt-1 text-3xl font-black tracking-tight text-white">Request pipeline</h1>
+          <h1 className="mt-1 text-3xl font-black tracking-tight text-white">Request Pipeline</h1>
           <p className="mt-1 max-w-2xl text-sm text-muted">
             {user.isAdmin ? "Every request on this board." : "Projects on this board that you requested or are assigned to."} Drag cards between
             columns to update status — everyone working on them sees the change.
@@ -71,7 +71,7 @@ async function BoardLoader({ params }: { params: Promise<{ slug: string }> }) {
         </div>
         {user.isAdmin ? (
           <Link className="btn-ghost" href={`/b/${board.slug}/analytics`}>
-            <ChartNoAxesCombined className="h-4 w-4" /> Ticket analytics
+            <ChartNoAxesCombined className="h-4 w-4" /> Ticket Analytics
           </Link>
         ) : null}
       </header>

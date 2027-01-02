@@ -128,16 +128,16 @@ export async function listPeople(): Promise<Person[]> {
   }));
 }
 
+/** Every request type, retired ones included (see RequestType). */
 export async function listRequestTypes(): Promise<RequestType[]> {
   const supabase = await createClient();
   const { data, error } = await supabase
     .from("request_types")
-    .select("key, name")
-    .eq("is_active", true)
+    .select("key, name, is_active")
     .order("sort_order")
     .order("name");
   check(error);
-  return data ?? [];
+  return (data ?? []).map((t) => ({ key: t.key, name: t.name, retired: !t.is_active }));
 }
 
 const BOARD_SELECT = "id, name, slug, description, logo_path, logo_light_path, logo_dark_tint, logo_light_tint";

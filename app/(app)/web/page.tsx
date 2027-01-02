@@ -12,7 +12,7 @@ import { formatDay } from "@/lib/google/format";
 import { RANGES, ga4Report, rangeFor, searchReport, type Window } from "@/lib/google/reports";
 import { metaAdsReport } from "@/lib/meta/ads";
 
-export const metadata = { title: "Web analytics" };
+export const metadata = { title: "Web Analytics" };
 
 /** One report at a time; the tab is kept in the URL (?view=) so it survives switching client or range. */
 const VIEWS = [
@@ -63,7 +63,7 @@ async function Dashboard({ searchParams }: { searchParams: PageProps<"/web">["se
       <header className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end">
         <div className="min-w-0 flex-1">
           <p className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.25em] text-brand">
-            <Globe className="h-3.5 w-3.5" /> Web analytics
+            <Globe className="h-3.5 w-3.5" /> Web Analytics
           </p>
           <h1 className="mt-1 text-3xl font-black tracking-tight text-white">{site?.name ?? "Client sites"}</h1>
           <p className="mt-1 text-sm text-muted">Google Analytics, Search Console, Meta ads and Clarity for every client, in one place.</p>
