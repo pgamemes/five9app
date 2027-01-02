@@ -69,9 +69,11 @@ async function BoardLoader({ params }: { params: Promise<{ slug: string }> }) {
             columns to update status — everyone working on them sees the change.
           </p>
         </div>
-        <Link className="btn-ghost" href={`/b/${board.slug}/analytics`}>
-          <ChartNoAxesCombined className="h-4 w-4" /> Ticket analytics
-        </Link>
+        {user.isAdmin ? (
+          <Link className="btn-ghost" href={`/b/${board.slug}/analytics`}>
+            <ChartNoAxesCombined className="h-4 w-4" /> Ticket analytics
+          </Link>
+        ) : null}
       </header>
       <RequestBoard
         board={board}

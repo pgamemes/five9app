@@ -1,6 +1,6 @@
 import { ArrowLeft, ChartNoAxesCombined, Smile } from "lucide-react";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
 import { BoardLogo } from "@/components/board-logo";
 import { BoardAnalytics } from "@/components/requests/analytics";
@@ -22,7 +22,9 @@ export default function AnalyticsPage({ params }: PageProps<"/b/[slug]/analytics
 }
 
 async function AnalyticsLoader({ params }: { params: Promise<{ slug: string }> }) {
-  const [{ slug }] = await Promise.all([params, requireUser()]);
+  const [{ slug }, user] = await Promise.all([params, requireUser()]);
+  // Covers everyone's projects on the board, so admins only.
+  if (!user.isAdmin) redirect(`/b/${encodeURIComponent(slug)}`);
   const context = await getBoardContext(slug);
   if (!context) notFound();
   const { board } = context;
