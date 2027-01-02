@@ -18,7 +18,7 @@ export const metadata = { title: "Web Analytics" };
 const VIEWS = [
   { key: "analytics", label: "Google Analytics" },
   { key: "search", label: "Search Console" },
-  { key: "meta", label: "Meta ads" },
+  { key: "meta", label: "Meta Ads" },
   { key: "clarity", label: "Clarity" },
 ] as const;
 type ViewKey = (typeof VIEWS)[number]["key"];
@@ -65,7 +65,7 @@ async function Dashboard({ searchParams }: { searchParams: PageProps<"/web">["se
           <p className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.25em] text-brand">
             <Globe className="h-3.5 w-3.5" /> Web Analytics
           </p>
-          <h1 className="mt-1 text-3xl font-black tracking-tight text-white">{site?.name ?? "Client sites"}</h1>
+          <h1 className="mt-1 text-3xl font-black tracking-tight text-white">{site?.name ?? "Client Sites"}</h1>
           <p className="mt-1 text-sm text-muted">Google Analytics, Search Console, Meta ads and Clarity for every client, in one place.</p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -143,7 +143,7 @@ async function Dashboard({ searchParams }: { searchParams: PageProps<"/web">["se
                 <SearchSection days={range.days} site={site} />
               </Suspense>
             ) : view === "meta" && site.metaAdAccountId ? (
-              <Suspense fallback={<SectionSkeleton title="Meta ads" />} key={`meta:${site.boardId}:${range.key}`}>
+              <Suspense fallback={<SectionSkeleton title="Meta Ads" />} key={`meta:${site.boardId}:${range.key}`}>
                 <MetaSection adAccountId={site.metaAdAccountId} days={range.days} />
               </Suspense>
             ) : view === "clarity" && site.canClarity && site.clarityProjectId ? (
@@ -224,12 +224,12 @@ async function Ga4Section({ site, days }: { site: WebSite; days: number }) {
     <section className="space-y-3">
       <SectionHeader icon={icon} title="Google Analytics" window={report.window} />
       <TotalTiles totals={report.totals} />
-      <TrendPanel title="Traffic over time" trend={report.trend} />
+      <TrendPanel title="Traffic Over Time" trend={report.trend} />
       <div className="grid gap-3 xl:grid-cols-2">
-        {report.products.length ? <RankedList format={`currency:${report.currency}`} rows={report.products} title="Top products" unit="Revenue" /> : null}
-        <RankedList rows={report.pages} title="Top pages" unit="Views" />
+        {report.products.length ? <RankedList format={`currency:${report.currency}`} rows={report.products} title="Top Products" unit="Revenue" /> : null}
+        <RankedList rows={report.pages} title="Top Pages" unit="Views" />
         <RankedList rows={report.channels} title="Channels" unit="Sessions" />
-        <RankedList rows={report.sources} title="Source / medium" unit="Sessions" />
+        <RankedList rows={report.sources} title="Source / Medium" unit="Sessions" />
         <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-1 2xl:grid-cols-2">
           <RankedList rows={report.devices} title="Devices" unit="Sessions" />
           <RankedList rows={report.countries} title="Countries" unit="Users" />
@@ -265,10 +265,10 @@ async function SearchSection({ site, days }: { site: WebSite; days: number }) {
     <section className="space-y-3">
       <SectionHeader icon={icon} note="The last 2–3 days are still filling in" title="Search Console" window={report.window} />
       <TotalTiles totals={report.totals} />
-      <TrendPanel title="Search performance over time" trend={report.trend} />
+      <TrendPanel title="Search Performance Over Time" trend={report.trend} />
       <div className="grid gap-3 xl:grid-cols-2">
-        <RankedList rows={report.queries} title="Top queries" unit="Clicks" />
-        <RankedList linkUrls rows={report.pages} title="Top pages" unit="Clicks" />
+        <RankedList rows={report.queries} title="Top Queries" unit="Clicks" />
+        <RankedList linkUrls rows={report.pages} title="Top Pages" unit="Clicks" />
         <RankedList rows={report.countries} title="Countries" unit="Clicks" />
         <RankedList rows={report.devices} title="Devices" unit="Clicks" />
       </div>
@@ -284,7 +284,7 @@ async function MetaSection({ adAccountId, days }: { adAccountId: string; days: n
   } catch (error) {
     return (
       <section>
-        <SectionHeader icon={icon} title="Meta ads" />
+        <SectionHeader icon={icon} title="Meta Ads" />
         <Problem error={error} />
       </section>
     );
@@ -295,14 +295,14 @@ async function MetaSection({ adAccountId, days }: { adAccountId: string; days: n
       <SectionHeader
         icon={icon}
         note={report.hasPurchases ? "Purchases use Meta's own attribution, so they won't match GA4" : report.accountName}
-        title="Meta ads"
+        title="Meta Ads"
         window={report.window}
       />
       <TotalTiles totals={report.totals} />
-      <TrendPanel title="Ad results over time" trend={report.trend} />
+      <TrendPanel title="Ad Results Over Time" trend={report.trend} />
       <div className="grid gap-3 xl:grid-cols-2">
         <RankedList empty="No ad spend in this period." format={money} rows={report.campaigns} title="Campaigns" unit="Spend" />
-        <RankedList empty="No ad spend in this period." format={money} rows={report.ads} title="Top ads" unit="Spend" />
+        <RankedList empty="No ad spend in this period." format={money} rows={report.ads} title="Top Ads" unit="Spend" />
       </div>
     </section>
   );
@@ -351,10 +351,10 @@ async function ClaritySection({ boardId, projectId, days }: { boardId: string; p
         {dashboard}
       </div>
       <TotalTiles totals={report.totals} />
-      <TrendPanel title="Sessions and frustration over time" trend={report.trend} />
+      <TrendPanel title="Sessions And Frustration Over Time" trend={report.trend} />
       <div className="grid gap-3 xl:grid-cols-2">
-        <RankedList linkUrls rows={report.pages} title="Top pages" unit="Sessions" />
-        <RankedList empty="No rage clicks in this period." linkUrls rows={report.rageByPage} title="Pages with rage clicks" unit="Sessions" />
+        <RankedList linkUrls rows={report.pages} title="Top Pages" unit="Sessions" />
+        <RankedList empty="No rage clicks in this period." linkUrls rows={report.rageByPage} title="Pages With Rage Clicks" unit="Sessions" />
         <RankedList rows={report.channels} title="Channels" unit="Sessions" />
         <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-1 2xl:grid-cols-2">
           <RankedList rows={report.devices} title="Devices" unit="Sessions" />

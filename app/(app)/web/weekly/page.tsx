@@ -11,7 +11,7 @@ import { formatDay } from "@/lib/google/format";
 import { averageLabel, weeklyReport, type WeeklyReport } from "@/lib/google/weekly";
 import { metaAdsWeek, metaConfigured } from "@/lib/meta/ads";
 
-export const metadata = { title: "Weekly web report" };
+export const metadata = { title: "Weekly Web Report" };
 
 export default function WeeklyWebReportPage({ searchParams }: PageProps<"/web/weekly">) {
   return (
@@ -38,9 +38,9 @@ async function Report({ searchParams }: { searchParams: PageProps<"/web/weekly">
       <header className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end">
         <div className="min-w-0 flex-1">
           <p className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.25em] text-brand">
-            <CalendarDays className="h-3.5 w-3.5" /> Weekly web report
+            <CalendarDays className="h-3.5 w-3.5" /> Weekly Web Report
           </p>
-          <h1 className="mt-1 text-3xl font-black tracking-tight text-white">{site?.name ?? "Client sites"}</h1>
+          <h1 className="mt-1 text-3xl font-black tracking-tight text-white">{site?.name ?? "Client Sites"}</h1>
           <p className="mt-1 text-sm text-muted">Last full week (Monday to Sunday) against the week before and the average of the 26 weeks before it.</p>
         </div>
         <Link
@@ -141,8 +141,8 @@ async function WeekSection({ site, week }: { site: VisibleSite; week?: string })
       </div>
       <ChannelTable averageLabel={label} channels={report.channels} />
       <div className="grid gap-4 xl:grid-cols-3">
-        <RankedList rows={report.pages} title="Top pages" unit="Views" />
-        <RankedList rows={report.landingPages} title="Landing pages" unit="Sessions" />
+        <RankedList rows={report.pages} title="Top Pages" unit="Views" />
+        <RankedList rows={report.landingPages} title="Landing Pages" unit="Sessions" />
         <RankedList rows={report.countries} title="Countries" unit="Users" />
       </div>
       {report.isStore ? <p className="text-xs text-muted">Purchases and revenue are what Google Analytics recorded; the store&apos;s own sales report is the true number.</p> : null}
@@ -158,7 +158,7 @@ async function WeekSection({ site, week }: { site: VisibleSite; week?: string })
 async function MetaWeek({ adAccountId, report }: { adAccountId: string; report: WeeklyReport }) {
   const heading = (
     <h2 className="flex items-center gap-2 text-lg font-black text-white">
-      <span className="rounded bg-[#0866ff] px-1.5 py-0.5 text-[0.65rem] font-black text-white">Meta</span> Meta ads
+      <span className="rounded bg-[#0866ff] px-1.5 py-0.5 text-[0.65rem] font-black text-white">Meta</span> Meta Ads
     </h2>
   );
   let meta;

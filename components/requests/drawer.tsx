@@ -554,7 +554,7 @@ export function Attachments({
             setPendingDelete(null);
             if (!result.ok) onError(result.error);
           }}
-          title="Delete this file?"
+          title="Delete This File?"
         />
       ) : null}
     </section>
@@ -596,7 +596,7 @@ function RequestDetails({ value, onSave }: { value: string; onSave: (value: stri
   return (
     <section>
       <div className="flex items-center justify-between">
-        <h3 className="label">Request details</h3>
+        <h3 className="label">Request Details</h3>
         <button className="mb-1.5 inline-flex items-center gap-1 text-xs text-muted hover:text-white" onClick={() => setEditing(true)} type="button">
           <Pencil className="h-3 w-3" /> Edit
         </button>

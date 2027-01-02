@@ -148,10 +148,10 @@ export function AdminAnalytics({ data }: { data: OverallAnalytics }) {
 
       <section aria-label="Summary" className="grid grid-cols-2 gap-3 lg:grid-cols-6">
         <Tile label="Completed" note={PERIODS.find((p) => p.key === period)!.label.toLowerCase()} value={String(total)} />
-        <Tile label="Avg. turnaround" note="excludes On Hold" value={formatDays(view.averageDays)} />
-        <Tile label="On time" note={view.onTimeRate === null ? "no due dates" : "of those with due dates"} value={view.onTimeRate === null ? "—" : `${view.onTimeRate}%`} />
-        <Tile label="Open now" note="not completed" value={String(view.openCount)} />
-        <Tile label="Overdue now" note="past due, on the clock" value={String(view.overdue)} />
+        <Tile label="Avg. Turnaround" note="excludes On Hold" value={formatDays(view.averageDays)} />
+        <Tile label="On Time" note={view.onTimeRate === null ? "no due dates" : "of those with due dates"} value={view.onTimeRate === null ? "—" : `${view.onTimeRate}%`} />
+        <Tile label="Open Now" note="not completed" value={String(view.openCount)} />
+        <Tile label="Overdue Now" note="past due, on the clock" value={String(view.overdue)} />
         <Tile
           label="Happiness"
           note={`${view.ratingsCount} rating${view.ratingsCount === 1 ? "" : "s"}`}
@@ -159,27 +159,27 @@ export function AdminAnalytics({ data }: { data: OverallAnalytics }) {
         />
       </section>
 
-      <Panel aside={String(total)} eyebrow="Completion velocity" title="Requests completed over time">
+      <Panel aside={String(total)} eyebrow="Completion Velocity" title="Requests Completed Over Time">
         {total ? <TrendChart buckets={view.trend} /> : <Empty>No completions match these filters in this period.</Empty>}
       </Panel>
 
       <div className="grid gap-6 lg:grid-cols-3">
-        <Panel eyebrow="Clients" title="Completed by board">
+        <Panel eyebrow="Clients" title="Completed By Board">
           {view.byBoard.length ? <RankedBars rows={view.byBoard} unit="completed" /> : <Empty>Nothing yet.</Empty>}
         </Panel>
-        <Panel eyebrow="Team output" title="Completed by person">
+        <Panel eyebrow="Team Output" title="Completed By Person">
           {view.byPerson.length ? <RankedBars rows={view.byPerson} unit="completed" /> : <Empty>Nothing yet.</Empty>}
         </Panel>
-        <Panel eyebrow="Work mix" title="Completed by type">
+        <Panel eyebrow="Work Mix" title="Completed By Type">
           {view.byType.length ? <RankedBars rows={view.byType} unit="completed" /> : <Empty>Nothing yet.</Empty>}
         </Panel>
       </div>
 
-      <Panel aside={`${view.openCount} open`} eyebrow="Right now" title="Open work by status">
+      <Panel aside={`${view.openCount} open`} eyebrow="Right Now" title="Open Work By Status">
         {view.openCount ? <RankedBars rows={view.openByStatus} unit="open" /> : <Empty>No open requests match these filters.</Empty>}
       </Panel>
 
-      <Panel aside={`${Math.min(15, total)} of ${total}`} eyebrow="Audit trail" title="Recent completions">
+      <Panel aside={`${Math.min(15, total)} of ${total}`} eyebrow="Audit Trail" title="Recent Completions">
         {total ? (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[720px] text-left text-sm">

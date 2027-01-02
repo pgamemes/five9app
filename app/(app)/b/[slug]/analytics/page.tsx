@@ -45,7 +45,7 @@ async function AnalyticsLoader({ params }: { params: Promise<{ slug: string }> }
         <BoardLogo board={board} size="lg" />
         <div className="min-w-0 flex-1">
           <p className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.25em] text-brand">
-            <ChartNoAxesCombined className="h-3.5 w-3.5" /> Request intelligence
+            <ChartNoAxesCombined className="h-3.5 w-3.5" /> Request Intelligence
           </p>
           <h1 className="mt-1 text-3xl font-black tracking-tight text-white">Pipeline Analytics</h1>
           <p className="mt-1 max-w-2xl text-sm text-muted">
@@ -62,8 +62,8 @@ async function AnalyticsLoader({ params }: { params: Promise<{ slug: string }> }
         <header className="mb-4 flex items-center gap-3">
           <span className="grid h-10 w-10 place-items-center rounded-full bg-brand/15 text-brand"><Smile className="h-5 w-5" /></span>
           <div>
-            <p className="text-[0.65rem] font-bold uppercase tracking-[0.2em] text-brand">Customer feedback</p>
-            <h2 className="text-lg font-bold text-white" id="happiness-title">Requester happiness</h2>
+            <p className="text-[0.65rem] font-bold uppercase tracking-[0.2em] text-brand">Customer Feedback</p>
+            <h2 className="text-lg font-bold text-white" id="happiness-title">Requester Happiness</h2>
             <span className="text-xs text-muted">Anonymous one-click ratings sent when requests are completed.</span>
           </div>
         </header>

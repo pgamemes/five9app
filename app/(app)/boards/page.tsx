@@ -17,7 +17,7 @@ export default function BoardsPage() {
     <main className="mx-auto w-full max-w-5xl px-4 py-8 sm:px-6">
       <header className="mb-6">
         <p className="text-xs font-bold uppercase tracking-[0.25em] text-brand">Request Pipeline</p>
-        <h1 className="mt-1 text-3xl font-black tracking-tight text-white">Your boards</h1>
+        <h1 className="mt-1 text-3xl font-black tracking-tight text-white">Your Boards</h1>
         <p className="mt-2 max-w-2xl text-sm text-muted">Pick a board to submit a request or work the queue.</p>
       </header>
       <Suspense fallback={<div className="grid gap-4 sm:grid-cols-2">{[0, 1].map((i) => <div className="h-64 animate-pulse rounded-xl bg-panel" key={i} />)}</div>}>
@@ -43,7 +43,7 @@ async function BoardList() {
   if (!boards.length) {
     return (
       <section className="card p-6">
-        <h2 className="text-lg font-bold text-white">No boards yet</h2>
+        <h2 className="text-lg font-bold text-white">No Boards Yet</h2>
         <p className="mt-1 text-sm text-muted">
           {user.isAdmin ? (
             <>Create your first board from the <Link className="text-brand hover:underline" href="/admin">Admin</Link> screen.</>

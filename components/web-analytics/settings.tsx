@@ -47,7 +47,7 @@ export function WebSettings({
       <MetaConnection meta={meta} />
 
       <section className="card p-5">
-        <h2 className="text-lg font-bold text-white">Client sites</h2>
+        <h2 className="text-lg font-bold text-white">Client Sites</h2>
         <p className="mb-4 mt-1 text-sm text-muted">
           Pick each client&apos;s GA4 property, Search Console site and Meta ad account. Only what the service account can see is listed; if a client is
           missing, add the service account to their property first (lists refresh every few minutes).
@@ -124,7 +124,7 @@ function Connection({ email }: { email: string | null }) {
     return (
       <section className="card border-amber-700/50 p-5">
         <h2 className="flex items-center gap-2 text-lg font-bold text-white">
-          <TriangleAlert className="h-5 w-5 text-amber-400" /> Google isn&apos;t connected yet
+          <TriangleAlert className="h-5 w-5 text-amber-400" /> Google Isn&apos;t Connected Yet
         </h2>
         <ol className="mt-3 list-decimal space-y-1.5 pl-5 text-sm text-neutral-300">
           <li>In Google Cloud Console, create (or pick) a project.</li>
@@ -140,7 +140,7 @@ function Connection({ email }: { email: string | null }) {
   }
   return (
     <section className="card p-5">
-      <h2 className="text-lg font-bold text-white">Google connection</h2>
+      <h2 className="text-lg font-bold text-white">Google Connection</h2>
       <p className="mt-1 text-sm text-muted">Add this email to each client, read-only:</p>
       <div className="mt-3 flex flex-wrap items-center gap-2">
         <code className="min-w-0 break-all rounded-md bg-panel-2 px-3 py-2 text-sm text-white">{email}</code>
@@ -183,7 +183,7 @@ function PeopleAccess({
   const linked = sites.filter((s) => s.ga4PropertyId || s.searchConsoleSite || s.metaAdAccountId);
   return (
     <section className="card p-5">
-      <h2 className="text-lg font-bold text-white">Who can see web analytics</h2>
+      <h2 className="text-lg font-bold text-white">Who Can See Web Analytics</h2>
       <p className="mb-4 mt-1 text-sm text-muted">
         Off for everyone until you turn it on here, admins included. Give someone every client, or choose clients one by one and whether they see
         the website numbers (Google Analytics and Search Console), Meta ads, or both. Admins can always open these settings.
@@ -298,7 +298,7 @@ function MetaConnection({ meta }: { meta: MetaListing }) {
   if (meta) {
     return (
       <section className="card p-5">
-        <h2 className="text-lg font-bold text-white">Meta connection</h2>
+        <h2 className="text-lg font-bold text-white">Meta Connection</h2>
         <p className="mt-1 text-sm text-muted">
           {"list" in meta
             ? `Connected. The tokens can read ${meta.list.length} ad account${meta.list.length === 1 ? "" : "s"}. To add a client, assign their ad account to a system user in Meta Business settings (View performance). A client in another business portfolio needs its own system user and token: add it in Vercel as META_ACCESS_TOKEN_<NAME>, e.g. META_ACCESS_TOKEN_NORTHWESTERN.`
@@ -319,7 +319,7 @@ function MetaConnection({ meta }: { meta: MetaListing }) {
   return (
     <section className="card border-amber-700/50 p-5">
       <h2 className="flex items-center gap-2 text-lg font-bold text-white">
-        <TriangleAlert className="h-5 w-5 text-amber-400" /> Meta ads aren&apos;t connected yet
+        <TriangleAlert className="h-5 w-5 text-amber-400" /> Meta Ads Aren&apos;t Connected Yet
       </h2>
       <ol className="mt-3 list-decimal space-y-1.5 pl-5 text-sm text-neutral-300">
         <li>In Meta Business settings, make sure each client&apos;s ad account is listed under Accounts → Ad accounts (owned or shared with you as a partner).</li>

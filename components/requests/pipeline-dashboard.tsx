@@ -30,7 +30,7 @@ export function PipelineDashboard({ projects, isAdmin }: { projects: RequestItem
           </div>
         ))}
         <div className={`card flex flex-col justify-between gap-1 px-4 py-3 ${pastDue ? "!border-brand" : ""}`}>
-          <dt className={`text-xs font-semibold ${pastDue ? "text-brand" : "text-muted"}`}>Past due</dt>
+          <dt className={`text-xs font-semibold ${pastDue ? "text-brand" : "text-muted"}`}>Past Due</dt>
           <dd className={`text-3xl font-black tabular-nums ${pastDue ? "text-brand" : "text-white"}`}>{pastDue ?? "–"}</dd>
         </div>
       </dl>

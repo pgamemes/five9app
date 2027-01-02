@@ -65,7 +65,7 @@ async function Security() {
           <p className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.25em] text-brand">
             <ShieldCheck className="h-3.5 w-3.5" /> Security
           </p>
-          <h1 className="mt-1 text-3xl font-black tracking-tight text-white">Security checks</h1>
+          <h1 className="mt-1 text-3xl font-black tracking-tight text-white">Security Checks</h1>
           <p className="mt-1 max-w-2xl text-sm text-muted">
             Scanned every day at 5 AM Central. This app gets a deep test (database access, sign-in, protected pages); client sites get outside-only
             checks (HTTPS, certificates, headers, exposed files, leaked keys).
@@ -111,7 +111,7 @@ async function Security() {
       </section>
 
       <section className="mb-8">
-        <h2 className="mb-3 text-xl font-black text-white">Sites scanned</h2>
+        <h2 className="mb-3 text-xl font-black text-white">Sites Scanned</h2>
         <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
           {targets.map((t) => {
             const mine = active.filter((f) => f.target === t);
@@ -131,7 +131,7 @@ async function Security() {
 
       {closed.length ? (
         <details className="mb-8">
-          <summary className="cursor-pointer text-xl font-black text-white">Fixed and ignored ({closed.length})</summary>
+          <summary className="cursor-pointer text-xl font-black text-white">Fixed And Ignored ({closed.length})</summary>
           <div className="mt-3">
             <FindingList automation={false} findings={closed} />
           </div>
@@ -139,7 +139,7 @@ async function Security() {
       ) : null}
 
       <section>
-        <h2 className="mb-3 text-xl font-black text-white">Recent scans</h2>
+        <h2 className="mb-3 text-xl font-black text-white">Recent Scans</h2>
         <div className="card overflow-x-auto">
           <table className="w-full min-w-[32rem] text-sm">
             <thead>
