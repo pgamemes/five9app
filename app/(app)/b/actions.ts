@@ -62,9 +62,9 @@ export async function setArchivedAction(requestId: string, archived: boolean): P
   return run((ctx) => service.setArchived(ctx, requestId, archived), true);
 }
 
-/** Moves every completed or cancelled request on the board into the archive. */
+/** Archives the closed requests the user's board lists: all of them for admins, their own for everyone else. */
 export async function archiveClosedAction(boardId: string): Promise<ActionResult<{ count: number }>> {
-  return run((ctx) => service.archiveClosed(ctx, boardId), true);
+  return run((ctx) => service.archiveClosed(ctx, boardId, { ownOnly: !ctx.user.isAdmin }), true);
 }
 
 export async function deleteRequestAction(requestId: string): Promise<ActionResult> {

@@ -54,6 +54,11 @@ export function isClockRunning(status: string) {
   return status !== "waiting" && status !== "completed" && status !== "cancelled";
 }
 
+/** What regular users see on a board: projects assigned to them and ones they requested. Admins see them all. */
+export function isOwnRequest(request: { assigneeIds: string[]; requesterId: string | null }, userId: string) {
+  return request.requesterId === userId || request.assigneeIds.includes(userId);
+}
+
 export function requestCode(number: number) {
   return `F9-${number}`;
 }

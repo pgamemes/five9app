@@ -10,6 +10,7 @@ import {
   REQUEST_PRIORITIES,
   REQUEST_STATUSES,
   isOneOf,
+  isOwnRequest,
   requestCode,
 } from "@/lib/requests/constants";
 import { getRequest as loadRequest } from "@/lib/requests/data";
@@ -256,16 +257,35 @@ export async function setArchived({ supabase }: ServiceContext, requestId: strin
   }
 }
 
-/** Moves every completed or cancelled request on the board into the archive. */
-export async function archiveClosed({ supabase }: ServiceContext, boardId: string): Promise<ServiceResult<{ count: number }>> {
+/** Moves completed and cancelled requests on the board into the archive: every one, or just the user's own (see isOwnRequest). */
+export async function archiveClosed(
+  { user, supabase }: ServiceContext,
+  boardId: string,
+  { ownOnly = false }: { ownOnly?: boolean } = {},
+): Promise<ServiceResult<{ count: number }>> {
   try {
-    const { data, error } = await supabase
+    let ids: string[] | null = null;
+    if (ownOnly) {
+      const { data: closed, error: closedError } = await supabase
+        .from("requests")
+        .select("id, requester_id, request_assignees(user_id)")
+        .eq("board_id", boardId)
+        .in("status", ["completed", "cancelled"])
+        .is("archived_at", null);
+      check(closedError);
+      ids = (closed ?? [])
+        .filter((r) => isOwnRequest({ requesterId: r.requester_id, assigneeIds: r.request_assignees.map((a) => a.user_id) }, user.id))
+        .map((r) => r.id as string);
+      if (!ids.length) return { ok: true, count: 0 };
+    }
+    let update = supabase
       .from("requests")
       .update({ archived_at: new Date().toISOString() })
       .eq("board_id", boardId)
       .in("status", ["completed", "cancelled"])
-      .is("archived_at", null)
-      .select("id");
+      .is("archived_at", null);
+    if (ids) update = update.in("id", ids);
+    const { data, error } = await update.select("id");
     check(error);
     return { ok: true, count: data?.length ?? 0 };
   } catch (error) {
