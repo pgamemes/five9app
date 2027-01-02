@@ -4,9 +4,11 @@ import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { BoardLogo } from "@/components/board-logo";
 import { hasBoardLogo } from "@/lib/requests/logos";
+import { PipelinePreview } from "@/components/requests/pipeline-preview";
 import { SetupNotice } from "@/components/setup-notice";
 import { requireUser } from "@/lib/auth";
-import { MissingSchemaError, listMyBoards } from "@/lib/requests/data";
+import { MissingSchemaError, getPipelineSummaries, listMyBoards } from "@/lib/requests/data";
+import { summarizePipeline } from "@/lib/requests/pipeline";
 
 export const metadata = { title: "Boards" };
 
@@ -18,7 +20,7 @@ export default function BoardsPage() {
         <h1 className="mt-1 text-3xl font-black tracking-tight text-white">Your boards</h1>
         <p className="mt-2 max-w-2xl text-sm text-muted">Pick a board to submit a request or work the queue.</p>
       </header>
-      <Suspense fallback={<div className="grid gap-4 sm:grid-cols-2">{[0, 1].map((i) => <div className="h-36 animate-pulse rounded-xl bg-panel" key={i} />)}</div>}>
+      <Suspense fallback={<div className="grid gap-4 sm:grid-cols-2">{[0, 1].map((i) => <div className="h-64 animate-pulse rounded-xl bg-panel" key={i} />)}</div>}>
         <BoardList />
       </Suspense>
     </main>
@@ -53,6 +55,8 @@ async function BoardList() {
     );
   }
 
+  const summaries = await getPipelineSummaries(user);
+
   return (
     <div className="grid gap-4 sm:grid-cols-2">
       {boards.map((board) => (
@@ -60,6 +64,7 @@ async function BoardList() {
           {/* A logo stands in for the name; its alt text still says it. */}
           <h2 className="text-xl font-bold text-white">{hasBoardLogo(board) ? <BoardLogo board={board} size="md" /> : board.name}</h2>
           {board.description ? <p className="mt-2 line-clamp-2 text-sm text-muted">{board.description}</p> : null}
+          <PipelinePreview summary={summaries.get(board.id) ?? summarizePipeline([])} />
           <span className="mt-auto inline-flex items-center gap-1 pt-4 text-sm font-semibold text-brand">
             Open <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" />
           </span>

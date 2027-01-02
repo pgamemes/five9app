@@ -1,23 +1,17 @@
 "use client";
 
-import { REQUEST_STATUSES } from "@/lib/requests/constants";
+import { PIPELINE_STAGES, countPastDue, summarizePipeline } from "@/lib/requests/pipeline";
 import type { RequestItem } from "@/lib/requests/types";
-import { STATUS_DOT, dueState, useToday } from "./ui";
+import { STATUS_DOT, useToday } from "./ui";
 
 /**
- * A board's project counts by stage, plus how many are past due. `projects` are the
- * ones this user's board lists (admins: all, everyone else: ones they requested or are assigned to). Completed also
- * counts archived projects, so "Archive closed" doesn't reset it. Past due follows the
- * board's own rule: on hold and closed projects aren't on the clock.
+ * A board's project counts by stage, plus how many are past due (see summarizePipeline). `projects`
+ * are the ones this user's board lists (admins: all, everyone else: ones they requested or are assigned to).
  */
 export function PipelineDashboard({ projects, isAdmin }: { projects: RequestItem[]; isAdmin: boolean }) {
-  const today = useToday();
-  const active = projects.filter((r) => !r.archivedAt);
-  const stages = REQUEST_STATUSES.filter((s) => s.key !== "cancelled").map((status) => ({
-    ...status,
-    count: (status.key === "completed" ? projects : active).filter((r) => r.status === status.key).length,
-  }));
-  const pastDue = today ? active.filter((r) => dueState(r, today) === "overdue").length : null;
+  const summary = summarizePipeline(projects);
+  const stages = PIPELINE_STAGES.map((stage) => ({ ...stage, count: summary.counts[stage.key] }));
+  const pastDue = countPastDue(summary, useToday());
 
   return (
     <section aria-labelledby="pipeline-title" className="mb-5">
