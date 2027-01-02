@@ -1,7 +1,8 @@
 import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { createClient } from "@/lib/supabase/server";
-import { boardLogoUrl, requestCode } from "./constants";
+import { boardLogoUrl, isOwnRequest, requestCode } from "./constants";
+import { summarizePipeline, type PipelineSummary } from "./pipeline";
 import type { Board, Person, ReadMarks, RequestItem, RequestType } from "./types";
 
 type Row = Record<string, unknown>;
@@ -162,6 +163,34 @@ export async function listMyBoards(): Promise<Board[]> {
   const { data: boards, error } = await supabase.from("boards").select(BOARD_SELECT).order("name");
   check(error);
   return (boards ?? []).map(mapBoard);
+}
+
+const PAGE_SIZE = 1000; // Supabase returns at most this many rows per query.
+
+/**
+ * Dashboard numbers for every board the user can open, by board id. Same projects as each board's own
+ * dashboard: all of them for admins, ones they requested or are assigned to for everyone else.
+ */
+export async function getPipelineSummaries(user: { id: string; isAdmin: boolean }): Promise<Map<string, PipelineSummary>> {
+  const supabase = await createClient();
+  const byBoard = new Map<string, Parameters<typeof summarizePipeline>[0]>();
+  for (let from = 0; ; from += PAGE_SIZE) {
+    const { data, error } = await supabase
+      .from("requests")
+      .select("id, board_id, status, due_date, archived_at, requester_id, request_assignees(user_id)")
+      .order("id")
+      .range(from, from + PAGE_SIZE - 1);
+    check(error);
+    for (const row of data ?? []) {
+      const own = { requesterId: row.requester_id, assigneeIds: row.request_assignees.map((a) => a.user_id) };
+      if (!user.isAdmin && !isOwnRequest(own, user.id)) continue;
+      const projects = byBoard.get(row.board_id) ?? [];
+      projects.push({ status: row.status, dueDate: row.due_date, archivedAt: row.archived_at });
+      byBoard.set(row.board_id, projects);
+    }
+    if ((data?.length ?? 0) < PAGE_SIZE) break;
+  }
+  return new Map([...byBoard].map(([boardId, projects]) => [boardId, summarizePipeline(projects)]));
 }
 
 /** A board by its URL slug, or null when the signed-in user isn't a member (admins are members of every board). */
