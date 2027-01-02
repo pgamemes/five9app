@@ -107,6 +107,11 @@ body {
   color: var(--color-neutral-100);
 }
 
+/* Sign-in and password pages: solid black (light mode keeps its light background). */
+:root:not([data-theme="light"]) body:has(.auth-page) {
+  background: #000;
+}
+
 /* The Five9 wordmark has a white and a dark version; show the one that fits. */
 :root[data-theme="light"] .logo-on-dark,
 :root:not([data-theme="light"]) .logo-on-light {
