@@ -7,6 +7,7 @@ import { BoardName } from "@/components/board-name";
 import { RequestBoard } from "@/components/requests/board";
 import { SetupNotice } from "@/components/setup-notice";
 import { requireUser } from "@/lib/auth";
+import { isOwnRequest } from "@/lib/requests/constants";
 import { hasBoardLogo } from "@/lib/requests/logos";
 import {
   MissingSchemaError,
@@ -48,7 +49,7 @@ async function BoardLoader({ params }: { params: Promise<{ slug: string }> }) {
     listRequestTypes(),
     getReadMarks(user.id),
   ]);
-  const requests = [...active, ...archived];
+  const requests = [...active, ...archived].filter((r) => user.isAdmin || isOwnRequest(r, user.id));
   const team = await listBoardPeople(board.id, people);
 
   return (
@@ -64,8 +65,8 @@ async function BoardLoader({ params }: { params: Promise<{ slug: string }> }) {
           )}
           <h1 className="mt-1 text-3xl font-black tracking-tight text-white">Request pipeline</h1>
           <p className="mt-1 max-w-2xl text-sm text-muted">
-            Every request on this board. Drag cards between columns to update status — everyone on the board sees the change
-            instantly.
+            {user.isAdmin ? "Every request on this board." : "Projects on this board that you requested or are assigned to."} Drag cards between
+            columns to update status — everyone working on them sees the change.
           </p>
         </div>
         <Link className="btn-ghost" href={`/b/${board.slug}/analytics`}>

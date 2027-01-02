@@ -1,18 +1,17 @@
 "use client";
 
 import { REQUEST_STATUSES } from "@/lib/requests/constants";
-import type { CurrentUserInfo, RequestItem } from "@/lib/requests/types";
+import type { RequestItem } from "@/lib/requests/types";
 import { STATUS_DOT, dueState, useToday } from "./ui";
 
 /**
- * A board's project counts by stage, plus how many are past due. Admins see every
- * project on the board; everyone else sees the ones assigned to them. Completed also
+ * A board's project counts by stage, plus how many are past due. `projects` are the
+ * ones this user's board lists (admins: all, everyone else: ones they requested or are assigned to). Completed also
  * counts archived projects, so "Archive closed" doesn't reset it. Past due follows the
  * board's own rule: on hold and closed projects aren't on the clock.
  */
-export function PipelineDashboard({ requests, currentUser }: { requests: RequestItem[]; currentUser: CurrentUserInfo }) {
+export function PipelineDashboard({ projects, isAdmin }: { projects: RequestItem[]; isAdmin: boolean }) {
   const today = useToday();
-  const projects = currentUser.isAdmin ? requests : requests.filter((r) => r.assigneeIds.includes(currentUser.id));
   const active = projects.filter((r) => !r.archivedAt);
   const stages = REQUEST_STATUSES.filter((s) => s.key !== "cancelled").map((status) => ({
     ...status,
@@ -24,7 +23,7 @@ export function PipelineDashboard({ requests, currentUser }: { requests: Request
     <section aria-labelledby="pipeline-title" className="mb-5">
       <div className="mb-2 flex flex-wrap items-baseline justify-between gap-x-3">
         <h2 className="text-lg font-bold text-white" id="pipeline-title">Project pipeline</h2>
-        <p className="text-xs text-muted">{currentUser.isAdmin ? "All projects on this board" : "Projects assigned to you"}</p>
+        <p className="text-xs text-muted">{isAdmin ? "All projects on this board" : "Projects you requested or are assigned to"}</p>
       </div>
       <dl className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
         {stages.map((stage) => (

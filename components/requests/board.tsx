@@ -33,7 +33,7 @@ import {
   updateRequestAction,
   type ActionResult,
 } from "@/app/(app)/b/actions";
-import { REQUEST_PRIORITIES, REQUEST_STATUSES, type RequestStatus, priorityName, statusName } from "@/lib/requests/constants";
+import { REQUEST_PRIORITIES, REQUEST_STATUSES, type RequestStatus, isOwnRequest, priorityName, statusName } from "@/lib/requests/constants";
 import type { Board, CurrentUserInfo, Person, ReadMarks, RequestItem, RequestType } from "@/lib/requests/types";
 import { ConfirmDialog, Dialog } from "@/components/ui/dialog";
 import { Popover, PopoverOption, anchorFrom, type Anchor } from "@/components/ui/popover";
@@ -212,8 +212,14 @@ export function RequestBoard({ board, requests, team, people, requesterOptions, 
     window.localStorage.setItem(viewKey, next);
   }
 
-  const active = useMemo(() => optimistic.filter((r) => !r.archivedAt), [optimistic]);
-  const archived = useMemo(() => optimistic.filter((r) => r.archivedAt), [optimistic]);
+  // Admins see the whole board; everyone else sees their own projects. The page already sends only
+  // those, but one can stop being theirs here (e.g. they unassign themselves).
+  const listed = useMemo(
+    () => (currentUser.isAdmin ? optimistic : optimistic.filter((r) => isOwnRequest(r, currentUser.id))),
+    [optimistic, currentUser.isAdmin, currentUser.id],
+  );
+  const active = useMemo(() => listed.filter((r) => !r.archivedAt), [listed]);
+  const archived = useMemo(() => listed.filter((r) => r.archivedAt), [listed]);
   const source = view === "archive" ? archived : active;
   const filtersActive = Boolean(query.trim()) || assigneeFilter !== "all" || priorityFilter !== "all" || typeFilter !== "all";
 
@@ -579,7 +585,7 @@ export function RequestBoard({ board, requests, team, people, requesterOptions, 
 
   return (
     <div>
-      <PipelineDashboard currentUser={currentUser} requests={optimistic} />
+      <PipelineDashboard isAdmin={currentUser.isAdmin} projects={listed} />
       {/* Toolbar */}
       <div className="-mx-4 mb-5 flex flex-wrap items-center gap-2 border-b border-line bg-ink/95 px-4 py-3 backdrop-blur sm:sticky sm:top-16 sm:z-20 sm:-mx-6 sm:px-6">
         <div aria-label="Board view" className="flex w-full rounded-md border border-line bg-panel p-0.5 sm:w-auto" role="group">
@@ -620,6 +626,9 @@ export function RequestBoard({ board, requests, team, people, requesterOptions, 
         </button>
         {/* On phones the filters fold away behind the Filters button; on larger screens they sit inline. */}
         <div className={`${filtersOpen ? "grid" : "hidden"} w-full grid-cols-2 gap-2 sm:contents`}>
+        {/* Regular users only have their own projects here, so there's no one to filter by. */}
+        {currentUser.isAdmin ? (
+        <>
         <button
           aria-pressed={assigneeFilter === currentUser.id}
           className={`btn-ghost px-3 ${assigneeFilter === currentUser.id ? "!border-brand !text-white" : ""}`}
@@ -635,6 +644,8 @@ export function RequestBoard({ board, requests, team, people, requesterOptions, 
             <option key={p.id} value={p.id}>{p.name}</option>
           ))}
         </select>
+        </>
+        ) : null}
         <select aria-label="Filter by priority" className="field sm:w-auto sm:max-w-[10rem]" onChange={(e) => setPriorityFilter(e.target.value)} value={priorityFilter}>
           <option value="all">Priority: all</option>
           {REQUEST_PRIORITIES.map((p) => (
@@ -662,7 +673,7 @@ export function RequestBoard({ board, requests, team, people, requesterOptions, 
           </button>
         ) : null}
         {view !== "archive" ? (
-          <button className="btn-ghost px-3" onClick={archiveClosed} title="Move every completed or cancelled request into the archive" type="button">
+          <button className="btn-ghost px-3" onClick={archiveClosed} title={currentUser.isAdmin ? "Move every completed or cancelled request into the archive" : "Move your completed or cancelled projects into the archive"} type="button">
             <Archive className="h-4 w-4" /> Archive closed
           </button>
         ) : null}
